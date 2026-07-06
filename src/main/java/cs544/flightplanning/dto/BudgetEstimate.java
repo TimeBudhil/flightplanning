@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 public record BudgetEstimate(
     @JsonProperty(required = true)
     String currency,
+    
     @JsonProperty(required = true)
     int accommodation,
     @JsonProperty(required = true)

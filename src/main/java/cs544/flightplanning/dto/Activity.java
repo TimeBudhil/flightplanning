@@ -5,12 +5,14 @@ import com.fasterxml.jackson.annotation.JsonPropertyDescription;
 
 public record Activity(
     @JsonProperty(required = true)
+    @JsonPropertyDescription("eloquent short name")
     String name,
     @JsonProperty(required = true)
-    @JsonPropertyDescription("describes appeal of activity based on user's trip style")
+    @JsonPropertyDescription("25-150 words to describe appeal of activity based on user's trip style")
     String description,
 
     @JsonProperty(required = true)
+    @JsonPropertyDescription("time of day formatted in: HH:MM")
     String timeOfDay,
 
     @JsonProperty(required = true)
