@@ -8,7 +8,7 @@ public record Activity(
     @JsonPropertyDescription("eloquent short name")
     String name,
     @JsonProperty(required = true)
-    @JsonPropertyDescription("25-150 words to describe appeal of activity based on user's trip style")
+    @JsonPropertyDescription("25-150 words to describe appeal of activity based on user's trip style. include estimated cost.")
     String description,
 
     @JsonProperty(required = true)
