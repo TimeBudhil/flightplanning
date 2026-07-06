@@ -15,8 +15,9 @@ public class FlightPlanningConfiguration {
     public ChatClient openAiChatClient(OpenAiChatModel model){
         return ChatClient.builder(model)
             .defaultOptions(OpenAiChatOptions.builder()
-                    .temperature(0.3)
-                    .maxCompletionTokens(2000))
+                    // .temperature(0.3)
+                    .model("gpt-4o")
+                    .maxCompletionTokens(2500))
             .build();
     }
     

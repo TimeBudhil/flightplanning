@@ -40,8 +40,17 @@ public class FlightPlanningService {
                 "style", style
         ));
 
-        Prompt prompt = new Prompt(List.of(systemMessage,userMessage));
-        return openaiChatClient.prompt(prompt).call().entity(TripPlan.class);
+        // Prompt prompt = new Prompt(List.of(systemMessage,userMessage));
+        TripPlan plan = openaiChatClient.prompt()
+            .system(systemMessage.getText())
+            .user(userMessage.getText())
+            .call()
+            .entity(TripPlan.class);
+
+            // ✅ prompt().system().user().entity() works.
+            // ❌ prompt(existingPrompt).entity() fails with an empty conversion.
+        System.out.println(plan);
+        return plan;
     }
     
     
