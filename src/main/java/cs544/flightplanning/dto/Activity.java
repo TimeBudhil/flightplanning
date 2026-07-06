@@ -1,9 +1,20 @@
 package cs544.flightplanning.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonPropertyDescription;
+
 public record Activity(
+    @JsonProperty(required = true)
     String name,
+    @JsonProperty(required = true)
+    @JsonPropertyDescription("describes appeal of activity based on user's trip style")
     String description,
+
+    @JsonProperty(required = true)
     String timeOfDay,
+
+    @JsonProperty(required = true)
+    @JsonPropertyDescription("some days should be less busy, avoid too many must-see activities in a dayplan")
     boolean mustSee
 ) {
     
